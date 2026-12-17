@@ -5,10 +5,14 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # direct script runs
+from toddler import paths  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-PILOT = Path("/media/knight2/claude-data/knight1/knowledge/capability-atlas/lightrag-pilot")
+PILOT = paths.capability_atlas_state() / "lightrag-pilot"
 
 
 def payload(root: Path = ROOT) -> dict:

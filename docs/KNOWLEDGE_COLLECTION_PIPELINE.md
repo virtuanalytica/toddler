@@ -27,7 +27,7 @@ python3 scripts/knowledge_pipeline.py discover --max-topics 2
 python3 scripts/knowledge_pipeline.py tick --daily-target 64
 ```
 
-Standaard staat de runtime buiten Git op `/media/knight2/claude-data/knight1/knowledge/capability-atlas/pipeline`. Gebruik `--state-dir` voor een proef. De wachtrij in `queues/YYYY-MM-DD.jsonl` bevat het ID, de vakbekwaamheid, de bronbundel en de vereiste volgende actie. `source_candidates/<domein>/<onderwerp>.json` is een **onbeoordeelde** literatuurlijst uit de [OpenAlex Works API](https://help.openalex.org/api/). Voeg na inhoudelijke verificatie alleen toegestane links toe aan de versiebeheerde bronregistratie; kopieer geen volledige papers of datasets zonder licentiecontrole.
+Standaard staat de runtime buiten Git op `$TODDLER_STATE_ROOT/knowledge/capability-atlas/pipeline` (zie `toddler/paths.py`). Gebruik `--state-dir` voor een proef. De wachtrij in `queues/YYYY-MM-DD.jsonl` bevat het ID, de vakbekwaamheid, de bronbundel en de vereiste volgende actie. `source_candidates/<domein>/<onderwerp>.json` is een **onbeoordeelde** literatuurlijst uit de [OpenAlex Works API](https://help.openalex.org/api/). Voeg na inhoudelijke verificatie alleen toegestane links toe aan de versiebeheerde bronregistratie; kopieer geen volledige papers of datasets zonder licentiecontrole.
 
 ## Cronvoorstel
 
@@ -36,9 +36,10 @@ Na installatie op een stabiele checkout met dezelfde gebruiker:
 ```cron
 SHELL=/bin/bash
 TZ=Europe/Amsterdam
-5 2 * * * cd /media/knight2/EDS2/projects/toddler-knowledge-production && /usr/bin/python3 scripts/knowledge_pipeline.py discover --max-topics 2 >> /media/knight2/claude-data/knight1/knowledge/capability-atlas/pipeline/discover.log 2>&1
-20 2 * * * cd /media/knight2/EDS2/projects/toddler-knowledge-production && /usr/bin/python3 scripts/knowledge_pipeline.py tick --daily-target 64 >> /media/knight2/claude-data/knight1/knowledge/capability-atlas/pipeline/tick.log 2>&1
-35 2 * * * cd /media/knight2/EDS2/projects/toddler-knowledge-production && /usr/bin/python3 scripts/knowledge_pipeline.py audit >> /media/knight2/claude-data/knight1/knowledge/capability-atlas/pipeline/audit.log 2>&1
+TODDLER_STATE_ROOT=<state-root>
+5 2 * * * cd <toddler-checkout> && /usr/bin/python3 scripts/knowledge_pipeline.py discover --max-topics 2 >> $TODDLER_STATE_ROOT/knowledge/capability-atlas/pipeline/discover.log 2>&1
+20 2 * * * cd <toddler-checkout> && /usr/bin/python3 scripts/knowledge_pipeline.py tick --daily-target 64 >> $TODDLER_STATE_ROOT/knowledge/capability-atlas/pipeline/tick.log 2>&1
+35 2 * * * cd <toddler-checkout> && /usr/bin/python3 scripts/knowledge_pipeline.py audit >> $TODDLER_STATE_ROOT/knowledge/capability-atlas/pipeline/audit.log 2>&1
 ```
 
 De uitvoerende checkout moet vastgepind worden op een beoordeelde release; update die bewust, niet midden in een tick. Monitor de exitcodes en `inventory.json`. De huidige zes bronbundels zijn door de assistent tegen primaire publicaties gecontroleerd; vakinhoudelijke menselijke review is nog open. De registratie noemt alle bronnen als links, zonder auteursrechtelijk beschermde volledige tekst in Git.

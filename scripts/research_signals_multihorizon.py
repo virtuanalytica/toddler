@@ -13,11 +13,12 @@ import pandas as pd
 import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 
+from toddler import paths
 from toddler.finance_agents import (DEFAULT_OFFICIAL, assign_splits, atomic_json,
                                     engineered_features, per_date_corr, sha256)
 
 
-OUT = Path('/media/knight2/claude-data/knight1/finance-agent-runs/signals_multihorizon_v1')
+OUT = paths.finance_runs() / 'signals_multihorizon_v1'
 TARGETS = ('target_jupiter_60', 'target_jupiter_20')
 
 

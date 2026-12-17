@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from toddler import resources
+from toddler import paths, resources
 from toddler.learn import generations as G
 from toddler.learn import multitask as M
 from toddler.learn import scoring, secret_seeds as SS, tasks as T
@@ -195,7 +195,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=("prepare", "run"))
     parser.add_argument("protocol", type=Path)
-    parser.add_argument("--root", type=Path, default=Path("/media/knight2/EDS2/toddler-generations"))
+    parser.add_argument("--root", type=Path, default=paths.generations_root())
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":

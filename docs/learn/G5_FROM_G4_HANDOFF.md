@@ -55,7 +55,7 @@ Software work and physical action remain separate task families.
    do not schedule the current G4 service as a substitute.
 
 The current authoritative evidence is the lineage under
-`/media/knight2/EDS2/toddler-generations`, the owner-only G4 audit directory,
+`$TODDLER_GENERATIONS_ROOT`, the owner-only G4 audit directory,
 [`G4_AUTO_AUDIT.md`](G4_AUTO_AUDIT.md), and
 [`G4_COGNITIVE_HOLDOUT.md`](G4_COGNITIVE_HOLDOUT.md). Public dashboard JSON
 contains aggregates only; it cannot substitute for the private promotion

@@ -22,13 +22,14 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from toddler import paths
 from toddler.learn import generations as G, scoring, secret_seeds as SS, tasks as T
 from toddler.learn.ancestor_gate import Trial, assess_lineage_replication, surviving_ancestors
 from toddler.learn.lineage import Inheritance, Ledger, code_version
 from toddler.learn.multitask import TaskView
 from toddler.learn.routing import TaskExpertRouter
 
-ROOT = Path("/media/knight2/EDS2/toddler-generations")
+ROOT = paths.generations_root()
 TASKS = ("cartpole", "acrobot", "empty5", "doorkey5", "doorkey8", "unlock",
          "unlockpickup", "keycorridor3", "lavacross9")
 CHILDREN = tuple(f"t600{i}" for i in range(1, 6))

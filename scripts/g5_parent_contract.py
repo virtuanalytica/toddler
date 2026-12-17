@@ -14,11 +14,12 @@ from pathlib import Path
 
 import torch
 
+from toddler import paths
 from toddler.learn.generations import Registry
 from toddler.learn.lineage import Ledger
 from toddler.learn.routing import TaskExpertRouter
 
-DEFAULT_ROOT = Path("/media/knight2/EDS2/toddler-generations")
+DEFAULT_ROOT = paths.generations_root()
 GENERATION = "G4-search"
 CHILD_IDS = tuple(f"t600{i}" for i in range(1, 6))
 NAV_TASKS = frozenset(("cartpole", "acrobot", "empty5", "doorkey5", "doorkey8",

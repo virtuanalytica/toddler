@@ -13,7 +13,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import time
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -21,13 +20,14 @@ from pathlib import Path
 
 import numpy as np
 
+from toddler import paths
 from toddler.learn.scoring import iqm
 
 REPO = Path(__file__).resolve().parents[1]
 
 
 def default_root() -> str:
-    return os.environ.get("TODDLER_GENERATIONS_ROOT") or str(Path.home() / ".local/share/toddler/generations")
+    return str(paths.generations_root())
 
 
 def _per_task(meta: dict) -> dict[str, float]:

@@ -36,15 +36,15 @@ the tested encoder command was:
 
 ```bash
 CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=3 \
-  /media/knight2/EDS2/envs/1cat-vllm-1.5.0/bin/vllm serve \
-  /media/knight2/claude-data/knight1/models/qwen3-8b-clm \
+  <vllm-env>/bin/vllm serve \
+  <models>/qwen3-8b-clm \
   --served-model-name qwen3-8b --runner pooling --convert embed --dtype half \
   --max-model-len 2048 --gpu-memory-utilization 0.75 --enforce-eager \
   --host 127.0.0.1 --port 8091
-PYTHONPATH=/media/knight2/claude-data/knight1/models/clm-source/src \
+PYTHONPATH=<models>/clm-source/src \
   python3 -m clm.server --host 127.0.0.1 --port 8700 \
   --emb-url http://127.0.0.1:8091/v1/embeddings --emb-model qwen3-8b \
-  --ckpt /media/knight2/claude-data/knight1/models/clm-v0.1-8b/CLM_v0.1-8B.pt \
+  --ckpt <models>/clm-v0.1-8b/CLM_v0.1-8B.pt \
   --device cpu --action-cache 0 --no-download --no-ui
 ```
 

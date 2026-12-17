@@ -11,6 +11,7 @@ import fcntl
 import hashlib
 import json
 import os
+import sys
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -21,10 +22,12 @@ try:
     from scripts.capability_atlas import TOPICS, validate as validate_atlas
 except ModuleNotFoundError:  # direct script invocation
     from capability_atlas import TOPICS, validate as validate_atlas
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # direct script runs
+from toddler import paths  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_STATE = Path("/media/knight2/claude-data/knight1/knowledge/capability-atlas/pipeline")
+DEFAULT_STATE = paths.capability_atlas_state() / "pipeline"
 TOPIC_IDS = {f"{domain}/{topic}" for domain, topics in TOPICS.items() for topic in topics}
 SOURCE_STATUSES = {"assistant_checked_primary", "human_reviewed"}
 STAGES = ("needs_sources", "needs_lesson", "needs_review", "reviewed")

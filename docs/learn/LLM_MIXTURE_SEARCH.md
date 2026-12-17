@@ -41,7 +41,7 @@ De willekeurige-routerondergrens gebruikt alleen losse modellen die de opgegeven
 VRAM-, latency- en GPU-board-energielimieten halen.
 
 De nachtservice verwacht deze export op
-`/media/knight2/EDS2/projects/virtualv_llm/reports/toddler_mom_public_dev.json`.
+`<virtualv_llm-checkout>/reports/toddler_mom_public_dev.json`.
 Sinds 10 oktober is daar een eerste, auditeerbare openbare ontwikkel-export
 voor drie bevroren lokale GGUF's. De 90 procedurele items bevatten 30 vragen
 per taak; de ruwe modelantwoorden en GPU-board-meting staan in virtualv_llm.

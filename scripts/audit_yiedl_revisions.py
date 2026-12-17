@@ -11,11 +11,12 @@ from pathlib import Path
 
 import polars as pl
 
+from toddler import paths
 from toddler.finance_agents import atomic_json, sha256
 
 
-DEFAULT_SOURCE = Path('/media/knight2/EDS2/projects/numerai-signals/proofs/cross_pollination/yiedl_agg.parquet')
-DEFAULT_STATE = Path('/media/knight2/claude-data/knight1/finance-agent-runs/yiedl_source_audit')
+DEFAULT_SOURCE = paths.yiedl_aggregate()
+DEFAULT_STATE = paths.finance_runs() / 'yiedl_source_audit'
 FIELDS = ('yiedl_pvm_mean', 'yiedl_onchain_mean', 'yiedl_sent_mean')
 
 

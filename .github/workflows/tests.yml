@@ -15,6 +15,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Host paths belong in toddler/paths.py (TODDLER_* variables), never in code (#91).
+      - name: No hard-coded operator paths in Python
+        run: |
+          if git grep -n '/media/knight2' -- '*.py'; then
+            echo "::error::hard-coded /media/knight2 path in Python; use toddler/paths.py"
+            exit 1
+          fi
+      # Generator-vs-hand-edit drift check for the 10,000-slot capability atlas (#66, #91).
+      - run: python scripts/capability_atlas.py validate
       - run: python -m pip install -e ".[dev,finance]"
       # Jev server tests: the web stack only (the `datasets` part of the jev extra is for calibration runs)
       - run: python -m pip install fastapi uvicorn httpx

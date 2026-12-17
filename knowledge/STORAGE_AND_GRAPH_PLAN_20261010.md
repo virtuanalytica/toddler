@@ -30,7 +30,7 @@ De huidige 10.000 mappen zijn 100 onderwerpen × 100 werkwijze/situatiecombinati
 
 Voor 10.000 werkelijk **verschillende** onderwerpen vervalt de sterke onderwerpdeduplicatie; de logische totalen komen dan dichter bij de fysieke eis. Een onafhankelijke tweede kopie moet op een andere foutdomeinlocatie staan. De twee-kopie-kolom is niet een extra reserve boven op de werkruimtekolom.
 
-Op deze host was vrij: EDS1 178 GB, EDS2 62,7 GB, claude-data 1.852 GB. Met de eerder gekozen minimumreserve van **200 GB per SSD** geven EDS1 en EDS2 nu geen nieuwe bulkruimte, en claude-data maximaal 1.652 GB. Lean past als primaire collectie; balanced past al zonder werkruimte of tweede kopie niet volledig op claude-data. Sla daarom de kleine catalogus, manifesten en code in Git op, en bouw de gedeelde blobstore en pilot-index in `/media/knight2/claude-data/knight1/knowledge/capability-atlas/`. Download geen 10.000 repositoryklonen of video's bij voorbaat.
+Op deze host was vrij: EDS1 178 GB, EDS2 62,7 GB, claude-data 1.852 GB. Met de eerder gekozen minimumreserve van **200 GB per SSD** geven EDS1 en EDS2 nu geen nieuwe bulkruimte, en claude-data maximaal 1.652 GB. Lean past als primaire collectie; balanced past al zonder werkruimte of tweede kopie niet volledig op claude-data. Sla daarom de kleine catalogus, manifesten en code in Git op, en bouw de gedeelde blobstore en pilot-index in `$TODDLER_STATE_ROOT/knowledge/capability-atlas/`. Download geen 10.000 repositoryklonen of video's bij voorbaat.
 
 ## Samenhang: drie verschillende grafen
 

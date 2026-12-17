@@ -20,13 +20,14 @@ from pathlib import Path
 import torch
 
 from scripts.benchmark_routed_successor import verify_sources
+from toddler import paths
 from toddler.learn.generations import Registry
 from toddler.learn.lineage import Inheritance, Ledger, code_version
 from toddler.learn.routing import TaskExpertRouter
 
 REPO = Path(__file__).resolve().parents[1]
 REVIEW = REPO / "docs/learn/G3_RECOMBINED_REVIEW.json"
-REPLICATION = Path("/media/knight2/EDS2/toddler-g3-recombined-replication-20261008/registry")
+REPLICATION = paths.g3_replication_root()
 GENERATION = "G3-recombined"
 CHILDREN = tuple(f"t{5000 + i}" for i in range(1, 6))
 ORIGINAL_TASKS = ("cartpole", "acrobot", "empty5", "doorkey5")

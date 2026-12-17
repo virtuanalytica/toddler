@@ -28,4 +28,4 @@ OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 python3 -m scripts.research_yiedl_crypt
 python3 -m scripts.research_yiedl_crypto predict
 ```
 
-Standaardinput: de officiële spiegel op claude-data en de lokale `proofs/cross_pollination/yiedl_agg.parquet`. Uitvoer: `/media/knight2/claude-data/knight1/finance-agent-runs/yiedl_crypto_v2/experiment.json` plus gehashte modellen en een prospectief CSV-bestand. Gebruik `--official`, `--yiedl` en `--out` om de locaties te pinnen. De bron zelf wordt niet publiek gekopieerd.
+Standaardinput: de officiële spiegel in `$TODDLER_STATE_ROOT/finance-agent-data/official` en de lokale `$TODDLER_NUMERAI_ROOT/proofs/cross_pollination/yiedl_agg.parquet`. Uitvoer: `$TODDLER_STATE_ROOT/finance-agent-runs/yiedl_crypto_v2/experiment.json` plus gehashte modellen en een prospectief CSV-bestand. Gebruik `--official`, `--yiedl` en `--out` om de locaties te pinnen. De bron zelf wordt niet publiek gekopieerd.

@@ -16,13 +16,14 @@ import numpy as np
 import pandas as pd
 import polars as pl
 
+from toddler import paths
 from toddler.finance_agents import (DEFAULT_OFFICIAL, assign_splits,
                                     atomic_json, engineered_features,
                                     per_date_corr, sha256)
 
 
-YIEDL = Path('/media/knight2/EDS2/projects/numerai-signals/proofs/cross_pollination/yiedl_agg.parquet')
-OUT = Path('/media/knight2/claude-data/knight1/finance-agent-runs/yiedl_crypto_v2')
+YIEDL = paths.yiedl_aggregate()
+OUT = paths.finance_runs() / 'yiedl_crypto_v2'
 YIEDL_COLS = ('yiedl_pvm_mean', 'yiedl_onchain_mean', 'yiedl_sent_mean')
 
 

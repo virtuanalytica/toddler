@@ -25,4 +25,4 @@ python3 -m scripts.research_signals_multihorizon predict
 pytest -q tests/test_signals_multihorizon.py
 ```
 
-De standaard bronmap is `/media/knight2/claude-data/knight1/finance-agent-data/official` en de artifactmap is `/media/knight2/claude-data/knight1/finance-agent-runs/signals_multihorizon_v1`; beide zijn met CLI-opties te vervangen. Het script materialiseert bij training alleen datums vóór 2025 en weigert ontbrekende live tickers, dubbele tickers, gewijzigde modelhashes en ongeldige voorspellingen.
+De standaard bronmap is `$TODDLER_STATE_ROOT/finance-agent-data/official` en de artifactmap is `$TODDLER_STATE_ROOT/finance-agent-runs/signals_multihorizon_v1` (zie `toddler/paths.py`); beide zijn met CLI-opties te vervangen. Het script materialiseert bij training alleen datums vóór 2025 en weigert ontbrekende live tickers, dubbele tickers, gewijzigde modelhashes en ongeldige voorspellingen.

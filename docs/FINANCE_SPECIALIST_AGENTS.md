@@ -45,7 +45,7 @@ python3 -m toddler.finance_agents predict-live crypto
 python3 -m scripts.finance_daily_cycle
 ```
 
-Vervang `crypto` door `signals` voor de andere competitie. De standaard bronmap is `/media/knight2/EDS2/projects/numerai-signals/data`; de artifactmap is `/media/knight2/claude-data/knight1/finance-agent-runs`. Gebruik `--data-root` en `--out` om expliciet andere locaties te kiezen. Leg voor elke latere run het Git-commit, bronhashes, datasetversie, modelhashes en UTC-datum vast. Een hoog ontwikkelresultaat is een selectiecriterium, geen claim over toekomstig rendement.
+Vervang `crypto` door `signals` voor de andere competitie. De standaard bronmap is `$TODDLER_NUMERAI_ROOT/data`; de artifactmap is `$TODDLER_STATE_ROOT/finance-agent-runs` (zie `toddler/paths.py`). Gebruik `--data-root` en `--out` om expliciet andere locaties te kiezen. Leg voor elke latere run het Git-commit, bronhashes, datasetversie, modelhashes en UTC-datum vast. Een hoog ontwikkelresultaat is een selectiecriterium, geen claim over toekomstig rendement.
 
 ## Eerste ontwikkeluitkomsten
 
@@ -63,7 +63,9 @@ De read-only publieke accountlijst op 11 oktober 02:04 UTC zet `develuse` bij Cr
 De dagelijkse cyclus haalt de vijf officiële bestanden op claude-data op, schrijft voor beide competities een lokale voorspelling en leest de publieke accountstand. Hij heeft een exclusieve lock, schrijft per stap een foutstatus en weigert een oude livekopie te gebruiken als synchronisatie faalt. De eerste cyclus op 11 oktober slaagde voor alle zes stappen; rapport: `finance-agent-runs/daily_cycles/20261011T020651.json` buiten Git. Een proef op de bijna volle EDS2-schijf gaf exit 1, foutstatussen voor beide synchronisaties en geen voorspelling uit oude bronbestanden. De cyclus raakt de bestaande Numerai-databases en -collectors niet aan: hun actieve ververser bezit die schrijfroute. Voor een cronjob op een vaste, gemergde checkout:
 
 ```cron
-45 4 * * * cd /media/knight2/claude-data/knight1/toddler-knowledge-production && /usr/bin/python3 -m scripts.finance_daily_cycle >> /media/knight2/claude-data/knight1/finance-agent-runs/daily-cycle-cron.log 2>&1
+TODDLER_NUMERAI_ROOT=<numerai-signals-root>
+TODDLER_STATE_ROOT=<state-root>
+45 4 * * * cd <toddler-checkout> && /usr/bin/python3 -m scripts.finance_daily_cycle >> $TODDLER_STATE_ROOT/finance-agent-runs/daily-cycle-cron.log 2>&1
 ```
 
 Dit plant geen automatische retraining of competitie-inzending. Eerst moeten de nieuwe voorspellingen na targetrijping worden vergeleken met bestaande modellen en actuele officiële scores.
