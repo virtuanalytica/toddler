@@ -5,11 +5,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # direct script runs
+from toddler import paths  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_GRAPH = Path("/media/knight2/claude-data/knight1/knowledge/capability-atlas/graphs/"
-                     "toddler-wt-g3-survived/code_graph/toddler_wt_g3_survived_gitnexus.json")
+DEFAULT_GRAPH = (paths.capability_atlas_state() / "graphs" / "toddler-wt-g3-survived" / "code_graph"
+                 / "toddler_wt_g3_survived_gitnexus.json")
 
 # Domain links are discovery candidates, never proof that each specific slot is implemented.
 DOMAIN_LINKS = {

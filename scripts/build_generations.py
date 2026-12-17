@@ -20,14 +20,13 @@ the four tasks. Report: docs/learn/generation_g1_report.json.
 
 import argparse
 import json
-import os
 import time
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from toddler import quotients, resources
+from toddler import paths, quotients, resources
 from toddler.learn import generations as G
 from toddler.learn import peer, ppo, scoring
 from toddler.learn import tasks as T
@@ -43,7 +42,7 @@ def evaluate(net, anchor) -> list[float]:
 
 
 def default_root() -> str:
-    return os.environ.get("TODDLER_GENERATIONS_ROOT") or str(Path.home() / ".local/share/toddler/generations")
+    return str(paths.generations_root())
 
 
 def main() -> None:

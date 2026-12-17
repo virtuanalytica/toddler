@@ -5,11 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # direct script runs
+from toddler import paths  # noqa: E402
+
 ATLAS = Path(__file__).resolve().parents[1] / "knowledge" / "atlas.json"
-MOUNTS = (Path("/media/knight2/eds1"), Path("/media/knight2/EDS2"),
-          Path("/media/knight2/claude-data"))
+MOUNTS = paths.storage_mounts()
 GB = 10**9
 
 # Topic bundles include deduplicated papers, web snapshots, videos, repositories

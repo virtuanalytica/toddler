@@ -17,7 +17,7 @@ die van de handtekening is
 `9e79a8d38f4c35c659490282639697f29c642cb6f3376f76938b0a85de2fce2d`.
 De goedkeuring, handtekening en vertrouwde publieke sleutel zijn met beperkte
 bestandsrechten bewaard onder
-`/media/knight2/EDS2/toddler-generations/G3-recombined/signed-review/`.
+`$TODDLER_GENERATIONS_ROOT/G3-recombined/signed-review/`.
 De privésleutel staat daar niet. De oorspronkelijke review-JSON houdt bewust
 `pending_human_review`: de ondertekende beslissing is een afzonderlijk,
 hashgebonden bewijsstuk.

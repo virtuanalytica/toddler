@@ -6,3 +6,4 @@ data/corpus/raw/
 .venv/
 dist/
 build/
+.local/

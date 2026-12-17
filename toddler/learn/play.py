@@ -15,12 +15,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
 
 import numpy as np
 
-from toddler import quotients
+from toddler import paths, quotients
 from toddler.learn import generations as G
 from toddler.learn import tasks as T
 
@@ -31,7 +30,7 @@ GRID_ACTIONS = ("left", "right", "forward", "pickup", "drop", "toggle", "done")
 
 
 def registry_root() -> Path:
-    return Path(os.environ.get("TODDLER_GENERATIONS_ROOT") or "/media/knight2/EDS2/toddler-generations")
+    return paths.generations_root()
 
 
 def load(ref: str, root: Path | None = None):

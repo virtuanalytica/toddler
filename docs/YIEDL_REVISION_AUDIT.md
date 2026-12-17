@@ -14,7 +14,9 @@ De standaardbron blijft in de bestaande Numerai-repository; opnamen en hashrappo
 Voor installatie na merge op de vaste Toddler-checkout, na de bestaande YIEDL-ingest van 12:15 lokale tijd en na de gebruikelijke publicatietijd:
 
 ```cron
-30 15 * * * cd /media/knight2/claude-data/knight1/toddler-knowledge-production && /usr/bin/python3 -m scripts.audit_yiedl_revisions >> /media/knight2/claude-data/knight1/finance-agent-runs/yiedl-source-audit-cron.log 2>&1
+TODDLER_NUMERAI_ROOT=<numerai-signals-root>
+TODDLER_STATE_ROOT=<state-root>
+30 15 * * * cd <toddler-checkout> && /usr/bin/python3 -m scripts.audit_yiedl_revisions >> $TODDLER_STATE_ROOT/finance-agent-runs/yiedl-source-audit-cron.log 2>&1
 ```
 
 Een status `revision_detected` zet de YIEDL-kandidaat terug naar onderzoek; de nulmeting blijft als bewijs bewaard. Beoordeel de wijziging per bronveld en datum voordat een model opnieuw wordt getraind.

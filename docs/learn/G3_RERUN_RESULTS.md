@@ -7,8 +7,8 @@ remain the frozen, pre-promotion evidence.
 **Verdict:** a five-child composite successor passed the promotion gate on **two independent
 secret seed sets**, without changing its route or source weights between tests. It is
 **eligible for lineage review**. The first trial is held in
-`/media/knight2/EDS2/toddler-g3-recombined-20261008/registry`; its unchanged-weight
-replication is in `/media/knight2/EDS2/toddler-g3-recombined-replication-20261008/registry`.
+`<host-data>/toddler-g3-recombined-20261008/registry`; its unchanged-weight
+replication is in `$TODDLER_G3_REPLICATION_ROOT` (`<host-data>/toddler-g3-recombined-replication-20261008/registry`).
 Both are separate from the official generation registry. G2 remains the official line until
 a signed review/import decision.
 

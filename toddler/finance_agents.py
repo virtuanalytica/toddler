@@ -16,10 +16,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from toddler import paths
 
-DEFAULT_DATA = Path('/media/knight2/EDS2/projects/numerai-signals/data')
-DEFAULT_OUT = Path('/media/knight2/claude-data/knight1/finance-agent-runs')
-DEFAULT_OFFICIAL = Path('/media/knight2/claude-data/knight1/finance-agent-data/official')
+
+DEFAULT_DATA = paths.numerai_data()
+DEFAULT_OUT = paths.finance_runs()
+DEFAULT_OFFICIAL = paths.finance_official()
 SPECS = {
     'crypto': {
         'files': ['live_current/crypto_v20_train.parquet'],

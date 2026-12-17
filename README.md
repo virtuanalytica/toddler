@@ -46,6 +46,8 @@ python3 -m pytest -q
 ```
 
 knitweb (needed by `toddler/relay.py`) is located by `toddler/_knitweb.py`: an installed `knitweb` package, the `TODDLER_KNITWEB_SRC` environment variable, or a sibling checkout at `../knitweb`.
+
+Data outside Git (generation registry, runtime state, Numerai data) is located by `toddler/paths.py` through `TODDLER_GENERATIONS_ROOT`, `TODDLER_STATE_ROOT`, `TODDLER_NUMERAI_ROOT`, `TODDLER_G3_REPLICATION_ROOT` and `TODDLER_STORAGE_MOUNTS`; code holds no host paths.
 Without knitweb the relay tests are skipped, so CI runs without it.
 Tests use real public data only (Zachary's karate club, the Wisconsin breast-cancer dataset) or explicit small matrices.
 
@@ -75,7 +77,7 @@ by toddler code; the models only explain it.
    (OpenAI-compatible endpoint `http://127.0.0.1:8030/v1`, model `mom-live`).
 2. OMP profile `toddler` (`~/.omp/profiles/toddler/agent/`): `models.yml` adds provider `virtualv`
    with model `mom-live`; `mcp.json` starts `python3 -m toddler.learn.mcp_server` with
-   `TODDLER_GENERATIONS_ROOT=/media/knight2/EDS2/toddler-generations`.
+   `TODDLER_GENERATIONS_ROOT=<generations-root>`.
 3. Chat: `omp --profile toddler --model virtualv/mom-live` (shortcut `omp-toddler`), e.g.
    "Laat G1/t1001 doorkey5 spelen met seed 424242" or "Meet het IQ van G1/t1003".
 
