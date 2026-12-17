@@ -35,6 +35,91 @@ requires two unchanged-weight, independent trials against both the strongest
 ancestor and a matched control. A PR merge records a contribution; a passing
 independent audit records a survivor.
 
+## G4 vervolg (9 oktober 2026)
+
+De Teacher maakt nu elke nacht vijf oudergebonden oracle-kinderen. De eerste
+bevroren cohortproef verhoogde de geheime negen-taak-IQM van circa 0,946
+(G3) naar 1,042, zonder behoudsregressies, maar alleen de tweede van twee
+afgeschermde sets haalde de vooraf vastgelegde p-grens. **G4 blijft kandidaat.**
+Zie het [volledige auditverdict](learn/G4_ORACLE_RESULT_20261009.md).
+
+1. Bevries een nieuwe receptuur op openbare ontwikkelkaarten. Een eerste
+   onderzoeksproef met G3-sp als start voor t6001 gaf 50/50 en mean 1,0240,
+   tegenover 1,0148 voor diens G3-ouder. Dit is nog geen G4-kind of blinde score.
+2. Registreer vóór een nieuwe geheime toets een volledig nieuwe cohort- en
+   analyseopzet, inclusief een expliciete aanpak voor opeenvolgende pogingen.
+   Gebruik geen enkele seed of individuele rij uit de twee voltooide sets om
+   gewichten, routegrens of statistische toets te kiezen.
+3. Verbeter de cognitieve Teacher op openbare, antwoordgeverifieerde nieuwe
+   vraagvormen. De aparte [54-vragenpilot](learn/G4_COGNITIVE_HOLDOUT.md)
+   haalde 22/54; het oude publieke cijfer 0,9681 overschatte transfer.
+   Gebruik die pilotbank niet voor training. Laat een onafhankelijke eigenaar
+   een grotere nieuwe bank per gebied valideren vóór een cognitieve poort.
+4. Meet na een geslaagde navigatiepoort ook volledige episodetijd en
+   systeemenergie. De huidige 0,060 ms is alleen een CPU-policy-microproef.
+
+## Doorlopende generatiezoektocht (10 oktober 2026)
+
+De nachtelijke Teacher is nu een begrensde onderzoeksloop. Voor elk van de
+vijf oudergebonden kinderen probeert hij overdracht uit G2, verder leren
+vanuit de actieve G3-expert met twee demonstratiebudgetten, twee nieuwe
+netwerkbreedtes (32 en 128) en PPO-vervolgtraining op eigen simulatorbeloning.
+Een gekozen specialist van de vorige nacht kan
+als extra startpunt meedoen. Hiermee zoekt hij zowel netwerkarchitectuur als
+een betere taakgebonden mix van bestaande en nieuwe experts. Iedere ronde
+wordt gemeten op openbare ontwikkelkaarten en een afzonderlijke openbare
+controle. Alleen de beste kandidaat die op beide minstens 0,005 boven de
+gematchte G3-ouder ligt, vervangt diens `unlockpickup`-route in een **kandidaat**.
+Alle andere G3-routes en hun gewichten blijven intact. De Teacher bewaart
+profielen, bronnen, seedbereiken, gewichthashes en selectie in het manifest.
+De [eerste volledige zoekronde](learn/G4_SEARCH_20261010.md) koos voor vier
+van vijf kinderen een nieuwe route; t6001 bleef bij G3. De private
+voorbereiding heeft dit cohort geweigerd zonder geheime kaarten te maken.
+Een [tweede openbare ronde](learn/G4_SELF_REWARD_20261010.md) voegde PPO op
+eigen beloning en doorleren vanaf de vorige kandidaat toe. Ook toen verbeterden
+vier van vijf; de hergebruikte openbare controlekaarten tellen niet als een
+nieuwe replicatie. De private voorbereiding is opnieuw gestopt vóór creatie
+van seeds. De volgende generatie moet een moeilijker, nog niet verzadigd
+curriculum en een vooraf bevroren nieuwe toets krijgen.
+
+De [LLM-modelmix-zoeker](learn/LLM_MIXTURE_SEARCH.md) loopt als aparte
+onderzoeksbaan. Hij gebruikt uitsluitend nieuwe openbare anti-contaminatie-
+ontwikkelmetingen en wacht momenteel op een geldige virtualv_llm-export;
+private compositetabellen en historische full-suite-resultaten zijn geen
+trainings- of selectiedata. Tot die export bestaat, verandert de live
+Toddler-modelroute niet.
+
+Deze loop mag onbeperkt doorontwikkelen binnen het nachtbudget, maar haar
+openbare scores zijn geen promotiebewijs. Herhaald proberen op dezelfde
+toets zou vroeg of laat een vals positief opleveren. De vorige mislukte
+G4-proef blijft meetellen als poging; vóór de volgende private toets moet een
+nieuwe evaluator de nieuwe routekeuze kunnen valideren en vooraf een
+haalbare correctie voor de opeenvolgende toetsen vastleggen. Een grotere
+kindcohort kan nodig zijn zodra een strengere p-grens met vijf kinderen
+onhaalbaar wordt. Zonder zo'n toets blijft G3 de officiële overlevende.
+
+Een aparte [publieke self-reward-proef na imitatie](learn/TODDLER_PLASTICITY_RESEARCH_20261010.md)
+vond bij twee van vier kinderen duidelijke winst, bij één vrijwel geen
+verandering en bij één terugval. Dit onderbouwt een volgende openbare
+architectuurvergelijking met een terugval-fallback en daarna een nieuwe,
+afgeschermde bevestiging. Teacher zoekt vanaf de volgende nacht ook een
+afzonderlijk profiel met 128 imitatie-episodes gevolgd door 4.096 PPO-stappen
+op eigen beloning. Een [canary op nieuwe openbare kaarten](https://github.com/virtuanalytica/teacher/blob/main/docs/G4_COMBINED_PROFILE_PILOT_20261010.md)
+liet voor t6002 geen winst van dat profiel zien: 0,56099 tegenover 0,91759
+voor de beste imitatievariant. Het profiel mag alleen op de nieuwe openbare
+ontwikkeling en controle worden gekozen; de bestaande twee onafhankelijke
+private proeven en de vooroudercontrole blijven verplicht. G3 blijft officieel.
+
+Een volgende [vierkindproef met PPO op al geleerde, gehashte specialisten](https://github.com/virtuanalytica/teacher/blob/main/docs/G4_PRIOR_SELFREWARD_PILOT_20261010.md)
+liet één kind op twee openbare blokken verbeteren, maar andere kinderen vielen
+terug of gaven tegenstrijdige signalen. Daarom test Teacher in de volgende
+zoekronde ook de **ongewijzigde** eerdere specialist als vaste referentie.
+Een nieuwe training mag die alleen vervangen bij minstens 0,005 winst op beide
+nieuwe openbare blokken; anders valt de route terug op die specialist of de
+officiële G3-ouder. Het Toddler-evaluatorscript controleert die keuze opnieuw
+uit ongeronde scores, de ouderhash en de bewaarde gewichten vóór het private
+familieslot wordt gebruikt.
+
 ## Quotients
 
 - IQ: task competence on held-out seeds (aggregate IQM).

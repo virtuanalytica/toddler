@@ -31,7 +31,15 @@ MODULE_REGION: dict[str, str] = {
     "toddler.provenance": "logic.provenance",
     "toddler.fastpath": "fastpath.jev",
     "toddler.jev": "fastpath.jev",
+    "toddler.clm": "fastpath.jev",
+    "toddler.reflex_shadow": "fastpath.jev",
     "jevserver": "fastpath.jev",
+    "toddler.g4_curriculum": "planner",
+    "toddler.g4_student": "planner",
+    "toddler.g5_cognitive": "planner",
+    "toddler.g5_system": "planner",
+    "toddler.model_mixture_search": "planner",
+    "toddler.finance_agents": "planner",          # guarded financial data and model research workflow
     "toddler.learn": "planner",                # the learning brain: policies, PPO, generations
     "toddler.knowledge.publish": "p2p.knitweb",
     "toddler.knowledge": "memory.graph",
@@ -41,6 +49,7 @@ MODULE_REGION: dict[str, str] = {
     "toddler._knitweb": "p2p.knitweb",
     "toddler.relay": "p2p.pulse_relay",
     "toddler.evaluation": "oversight.judge",
+    "toddler.work_pilot": "oversight.judge",     # independent, paired work-outcome scoring
     "toddler.quotients": "oversight.judge",
     "toddler.structure": "oversight.judge",
     "toddler.codegraph": "oversight.judge",     # this module: measurement, like structure
